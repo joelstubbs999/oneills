@@ -1,26 +1,114 @@
 @import "tailwindcss";
 
+/*
+  O'Neill Construction Services — theme tokens.
+  See /THEME.md for the full design rationale. Keep new components inside
+  these tokens rather than introducing one-off colours or fonts.
+*/
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-charcoal: #1e1b18;
+  --color-charcoal-soft: #2a2521;
+  --color-brick: #a13a2a;
+  --color-brick-dark: #7c2b1e;
+  --color-green: #3c5a44;
+  --color-green-deep: #2c4433;
+  --color-stone: #f3efe7;
+  --color-stone-2: #e9e2d3;
+  --color-line: rgba(30, 27, 24, 0.14);
+  --color-line-dark: rgba(243, 239, 231, 0.16);
+  --color-muted: #5b554c;
+  --color-muted-dark: #c9c2b4;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-charcoal: var(--color-charcoal);
+  --color-charcoal-soft: var(--color-charcoal-soft);
+  --color-brick: var(--color-brick);
+  --color-brick-dark: var(--color-brick-dark);
+  --color-green: var(--color-green);
+  --color-green-deep: var(--color-green-deep);
+  --color-stone: var(--color-stone);
+  --color-stone-2: var(--color-stone-2);
+  --color-line: var(--color-line);
+  --color-line-dark: var(--color-line-dark);
+  --color-muted: var(--color-muted);
+  --color-muted-dark: var(--color-muted-dark);
+
+  --font-display: var(--font-barlow-condensed);
+  --font-body: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-stone);
+  color: var(--color-charcoal);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Scroll offset so anchor jumps clear the sticky header */
+section[id],
+div[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), "Arial Narrow", sans-serif;
+  }
+
+  /* Low-opacity diagonal hatch — used sparingly behind the two featured
+     structural service cards to echo cross-section hatching on a technical
+     drawing. Never used as a full-bleed background. */
+  .bg-hatch {
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgba(243, 239, 231, 0.06) 0px,
+      rgba(243, 239, 231, 0.06) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+  }
+
+  .bg-hatch-light {
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgba(30, 27, 24, 0.05) 0px,
+      rgba(30, 27, 24, 0.05) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+  }
+
+  /* Corner-bracket photo frame — the site's recurring "survey marker" motif. */
+  .frame-corners {
+    position: relative;
+  }
+
+  .frame-corners::before,
+  .frame-corners::after {
+    content: "";
+    position: absolute;
+    width: 1.75rem;
+    height: 1.75rem;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .frame-corners::before {
+    top: -0.5rem;
+    left: -0.5rem;
+    border-top: 2px solid var(--color-brick);
+    border-left: 2px solid var(--color-brick);
+  }
+
+  .frame-corners::after {
+    bottom: -0.5rem;
+    right: -0.5rem;
+    border-bottom: 2px solid var(--color-brick);
+    border-right: 2px solid var(--color-brick);
+  }
 }
